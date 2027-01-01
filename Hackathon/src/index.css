@@ -1,0 +1,302 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   MOCKPILOT — DEEP NAVY / VIOLET GLASSMORPHISM THEME
+   ========================================================= */
+
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  background-color: #06091a;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #06091a;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: #f8fafc;
+  background-color: #06091a;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 12% 8%, rgba(124, 58, 237, 0.28), transparent 65%),
+    radial-gradient(ellipse 55% 42% at 88% 6%, rgba(79, 70, 229, 0.26), transparent 62%),
+    radial-gradient(ellipse 48% 40% at 75% 78%, rgba(56, 189, 248, 0.14), transparent 65%),
+    radial-gradient(ellipse 52% 45% at 18% 92%, rgba(192, 132, 252, 0.12), transparent 65%),
+    linear-gradient(165deg, #06091a 0%, #0b1026 48%, #120d2b 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle dot grid texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(165, 180, 252, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 20%, transparent 100%);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family:
+    'Plus Jakarta Sans',
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.42);
+  color: #ffffff;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06091a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5b21b6, #4338ca);
+  border-radius: 999px;
+  border: 2px solid #06091a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #7c3aed, #6366f1);
+}
+
+/* =========================================================
+   GLASSMORPHISM DESIGN PRIMITIVES
+   ========================================================= */
+
+@layer components {
+  /* Primary frosted glass container */
+  .surface-card,
+  .glass-card {
+    @apply rounded-3xl border;
+    background: linear-gradient(
+      145deg,
+      rgba(20, 27, 61, 0.64) 0%,
+      rgba(15, 20, 48, 0.52) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.11);
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    box-shadow:
+      0 20px 56px -14px rgba(2, 6, 23, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease,
+      background 0.25s ease;
+  }
+
+  .surface-card:hover,
+  .glass-card:hover {
+    border-color: rgba(167, 139, 250, 0.34);
+    box-shadow:
+      0 26px 70px -12px rgba(79, 70, 229, 0.26),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+  }
+
+  /* Recessed dark glass well inside cards */
+  .glass-inset {
+    @apply rounded-2xl border;
+    background: rgba(8, 12, 30, 0.52);
+    border-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Floating nav bar surface */
+  .glass-nav {
+    background: rgba(9, 13, 33, 0.68);
+    border-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    box-shadow:
+      0 12px 40px rgba(2, 6, 23, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Gradient display text */
+  .gradient-text {
+    background: linear-gradient(120deg, #ffffff 0%, #c4b5fd 48%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Eyebrow label */
+  .section-label {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em];
+    color: #a5b4fc;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply text-2xl font-bold tracking-tight text-white md:text-3xl;
+    font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  }
+
+  /* Section body copy */
+  .section-copy {
+    @apply mt-2 max-w-2xl text-sm leading-6 md:text-base;
+    color: #94a3b8;
+  }
+
+  /* Primary gradient CTA button */
+  .primary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white transition-all duration-200;
+    background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #0ea5e9 100%);
+    box-shadow:
+      0 10px 28px -4px rgba(124, 58, 237, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .primary-button:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 16px 36px -4px rgba(124, 58, 237, 0.62),
+      0 0 24px rgba(56, 189, 248, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    filter: brightness(1.06);
+  }
+
+  .primary-button:focus-visible {
+    @apply outline-none ring-2 ring-violet-400 ring-offset-2;
+    --tw-ring-offset-color: #06091a;
+  }
+
+  .primary-button:disabled {
+    @apply cursor-not-allowed opacity-50;
+    transform: none;
+    filter: none;
+  }
+
+  /* Secondary frosted glass button */
+  .secondary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition-all duration-200;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .secondary-button:hover {
+    color: #ffffff;
+    background: rgba(139, 92, 246, 0.18);
+    border-color: rgba(167, 139, 250, 0.42);
+    transform: translateY(-1px);
+  }
+
+  .secondary-button:focus-visible {
+    @apply outline-none ring-2 ring-violet-400 ring-offset-2;
+    --tw-ring-offset-color: #06091a;
+  }
+
+  .secondary-button:disabled {
+    @apply cursor-not-allowed opacity-45;
+    transform: none;
+  }
+
+  /* Status / meta pill chip */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium;
+    color: #dbeafe;
+    background: rgba(99, 102, 241, 0.14);
+    border-color: rgba(165, 180, 252, 0.24);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .chip:hover {
+    color: #ffffff;
+    background: rgba(139, 92, 246, 0.24);
+    border-color: rgba(196, 181, 253, 0.42);
+  }
+}
+
+/* =========================================================
+   FORM CONTROLS
+   ========================================================= */
+
+input,
+textarea,
+select {
+  color: #f8fafc;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
