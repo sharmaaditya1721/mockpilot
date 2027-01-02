@@ -2,6 +2,12 @@
 
 An AI-powered mock interview platform built for students and job seekers to practice realistic interviews with voice interaction, role-specific question generation, and detailed rubric-based evaluation — wrapped in a modern deep navy & violet glassmorphism interface.
 
+## 🚀 Live Demo
+
+Try MockPilot here: **[https://mockpilot.mockpilot.workers.dev](https://mockpilot.mockpilot.workers.dev)**
+
+Hosted on Cloudflare Workers — no setup required.
+
 ![MockPilot Home](docs/screenshots/home-hero.png)
 
 ---
